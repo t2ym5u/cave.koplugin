@@ -108,8 +108,8 @@ function CaveBoardWidget:paintTo(bb, x, y)
     end
 
     -- Grid lines
-    local thin  = 1
-    local thick = math.max(2, math.floor(math.min(cw, ch) / 10))
+    local thin  = self:lineWidth(1)
+    local thick = self:lineWidth(math.max(2, math.floor(math.min(cw, ch) / 10)))
     local gsize = self.size
 
     for i = 0, n do

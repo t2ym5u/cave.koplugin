@@ -152,6 +152,14 @@ function CaveScreen:onCellTap(r, c)
     self:refreshActionBar()
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle. No clock: counts only. A hint keeps it out of the records.
+function CaveScreen:solveRecord()
+    local b = self.board
+    if not b:checkWin() then return nil end
+    return { size = T("%1×%1", b.n), level = b.difficulty }
+end
+
 function CaveScreen:isRoundOver()
     return self.board:checkWin()
 end
